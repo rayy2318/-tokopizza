@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pizza House — Pesan Pizza &amp; Pasta Hangat</title>
+    <meta
+      name="description"
+      content="Website pemesanan Pizza House. Jelajahi menu pizza, pasta, side dishes, minuman, paket combo, dan pesan langsung lewat WhatsApp."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===================================================================
+         1. HEADER
+         =================================================================== -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <!-- Brand Logo -->
+        <a href="#hero" class="brand" aria-label="Beranda Pizza House">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="11" fill="#E85D22" />
+              <path
+                d="M18 6.5L29 27.5C22.2 29.8 13.8 29.8 7 27.5L18 6.5Z"
+                fill="#FBF6EF"
+              />
+              <path
+                d="M7.8 25.4C14.1 27.4 21.9 27.4 28.2 25.4L29 27.2C22.2 29.5 13.8 29.5 7 27.2L7.8 25.4Z"
+                fill="#C94510"
+              />
+              <circle cx="18" cy="17.5" r="2.2" fill="#E85D22" />
+              <circle cx="14.5" cy="22.2" r="1.8" fill="#E85D22" />
+              <circle cx="21.5" cy="21.8" r="1.9" fill="#E85D22" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Pizza House</span>
+            <span class="brand-sub">Fresh Oven Kitchen</span>
+          </span>
+        </a>
+
+        <!-- Informasi Alamat Pengiriman -->
+        <button
+          type="button"
+          class="address-pill"
+          id="openAddressModalBtn"
+          aria-label="Ubah alamat pengiriman"
+        >
+          <span class="address-pill__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+          </span>
+          <span class="address-pill__content">
+            <span class="address-pill__label">Antar ke</span>
+            <span class="address-pill__value" id="headerAddressText">
+              Jl. Kemang Raya No. 48, Jakarta Selatan
+            </span>
+          </span>
+          <span class="address-pill__chevron" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Navigasi Desktop -->
+        <nav class="desktop-nav" aria-label="Navigasi utama">
+          <a href="#kategori" class="nav-link">Kategori</a>
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#promo" class="nav-link">Promo</a>
+          <a href="#footer" class="nav-link">Info</a>
+        </nav>
+
+        <!-- Aksi Header: Pencarian, Notifikasi, Keranjang -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="headerSearchBtn"
+            aria-label="Cari menu makanan"
+            aria-expanded="false"
+            aria-controls="searchSection"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+
+          <div class="notif-wrapper">
+            <button
+              type="button"
+              class="icon-btn"
+              id="notifBtn"
+              aria-label="Lihat notifikasi"
+              aria-expanded="false"
+              aria-controls="notifPopover"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+            </button>
+
+            <!-- Popover Notifikasi -->
+            <div class="notif-popover" id="notifPopover" hidden role="region" aria-label="Notifikasi">
+              <div class="notif-popover__header">
+                <strong>Notifikasi</strong>
+                <button type="button" class="text-btn" id="markReadBtn">Tandai dibaca</button>
+              </div>
+              <ul class="notif-list" id="notifList"></ul>
+            </div>
+          </div>
+
+          <a href="#keranjang" class="cart-header-btn" id="headerCartBtn" aria-label="Buka keranjang belanja">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="17" cy="20" r="1.5" />
+              <path d="M3 4h2l2.4 10.6a1.5 1.5 0 0 0 1.46 1.18h8.72a1.5 1.5 0 0 0 1.45-1.12L21 8H6" />
+            </svg>
+            <span class="cart-header-btn__label">Keranjang</span>
+            <span class="cart-count-badge" id="headerCartCount">0</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bar Pencarian Expandable -->
+      <div class="search-drawer" id="searchSection" hidden>
+        <div class="container search-drawer__inner">
+          <div class="search-input-wrap">
+            <svg class="search-input-wrap__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="menuSearchInput"
+              class="search-input"
+              placeholder="Cari pizza pepperoni, pasta, minuman, atau paket..."
+              autocomplete="off"
+              aria-label="Cari menu"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              hidden
+              aria-label="Hapus pencarian"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- =================================================================
+           2. HERO BANNER
+           ================================================================= -->
+      <section class="hero-section" id="hero">
+        <div class="container">
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="hero-eyebrow">
+                <span class="hero-eyebrow__pill">Pizza House • Hangat dari Oven</span>
+              </div>
+              <h1 class="hero-title">Pizza Favorit, Siap Menemani Harimu</h1>
+              <p class="hero-desc">
+                Nikmati pilihan pizza panggang hangat dengan keju mozzarella melimpah, pasta
+                creamy, camilan renyah, hingga paket hemat yang praktis dipesan kapan saja.
+              </p>
+              <div class="hero-actions">
+                <a href="#menu" class="btn btn-primary btn-lg" id="heroOrderBtn">
+                  Pesan Sekarang
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <a href="#promo" class="btn btn-cream-outline btn-lg">Lihat Paket Promo</a>
+              </div>
+              <div class="hero-meta">
+                <div class="hero-meta__item">
+                  <span class="hero-meta__label">Estimasi Saji</span>
+                  <span class="hero-meta__value">15–25 Menit</span>
+                </div>
+                <div class="hero-meta__divider" aria-hidden="true"></div>
+                <div class="hero-meta__item">
+                  <span class="hero-meta__label">Menu Mulai</span>
+                  <span class="hero-meta__value">Rp 24.000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="hero-image-frame">
+                <img
+                  src="assets/images/hero-pepperoni.jpg"
+                  alt="Pizza Pepperoni besar hangat dengan lelehan keju mozzarella"
+                  class="hero-image"
+                />
+                <div class="hero-floating-tag">
+                  <span class="hero-floating-tag__badge">Menu Favorit</span>
+                  <strong>Classic Pepperoni</strong>
+                  <span>Rp 79.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. KATEGORI MENU
+           ================================================================= -->
+      <section class="section-categories" id="kategori">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Kategori Menu</h2>
+              <p class="section-subtitle">Pilih kategori favorit untuk memfilter daftar makanan</p>
+            </div>
+          </div>
+          <div class="category-scroll" id="categoryList" role="tablist" aria-label="Filter kategori menu">
+            <!-- Diisi dinamis oleh js/app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. MENU POPULER + 6. KERANJANG BELANJA (Layout Responsif 2 Kolom di Desktop)
+           ================================================================= -->
+      <section class="section-workspace" id="menu">
+        <div class="container workspace-grid">
+          <!-- Kolom Kiri: Daftar Menu & Pencarian Cepat -->
+          <div class="menu-column">
+            <div class="menu-toolbar">
+              <div>
+                <h2 class="section-title" id="menuSectionTitle">Menu Populer</h2>
+                <p class="section-subtitle" id="menuResultCount">Menampilkan seluruh menu pilihan</p>
+              </div>
+
+              <!-- Input pencarian inline yang selalu mudah diakses di mobile & desktop -->
+              <div class="inline-search">
+                <svg class="inline-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  type="search"
+                  id="inlineSearchInput"
+                  class="inline-search__input"
+                  placeholder="Cari menu..."
+                  aria-label="Cari menu makanan"
+                />
+              </div>
+            </div>
+
+            <!-- Grid Produk -->
+            <div class="menu-grid" id="menuGrid" aria-live="polite">
+              <!-- Kartu menu dirender oleh js/app.js -->
+            </div>
+
+            <!-- State Kosong Pencarian -->
+            <div class="empty-state" id="menuEmptyState" hidden>
+              <div class="empty-state__icon" aria-hidden="true">🍕</div>
+              <h3>Menu tidak ditemukan</h3>
+              <p>Coba kata kunci lain atau tampilkan kembali seluruh kategori.</p>
+              <button type="button" class="btn btn-primary" id="resetFilterBtn">
+                Tampilkan Semua Menu
+              </button>
+            </div>
+
+            <!-- =========================================================
+                 5. PROMO ATAU PAKET
+                 ========================================================= -->
+            <section class="promo-section" id="promo" aria-label="Promo Paket Combo">
+              <div class="promo-card">
+                <div class="promo-card__content">
+                  <span class="promo-badge" id="promoBadge">PAKET HEMAT HARI INI</span>
+                  <h2 class="promo-title" id="promoTitle">
+                    Paket Pesta Pizza House Hemat hingga 20%
+                  </h2>
+                  <p class="promo-desc" id="promoDesc">
+                    Cocok untuk dinikmati bersama teman atau keluarga. Berisi 1 Classic Pepperoni
+                    Pizza, 1 Creamy Carbonara, 1 Garlic Herb Bread, dan 2 Iced Lemon Mint Tea.
+                  </p>
+                  <div class="promo-price-row">
+                    <span class="promo-price-now" id="promoPriceNow">Rp 179.000</span>
+                    <span class="promo-price-old" id="promoPriceOld">Rp 224.000</span>
+                  </div>
+                  <div class="promo-actions">
+                    <button type="button" class="btn btn-white" id="promoSeeMenuBtn">
+                      Lihat Menu
+                    </button>
+                    <button type="button" class="btn btn-promo-outline" id="promoAddBtn">
+                      + Tambah Paket
+                    </button>
+                  </div>
+                </div>
+                <div class="promo-card__media">
+                  <img
+                    src="assets/images/combo-feast.jpg"
+                    alt="Paket Combo Pizza House di atas meja kayu bersama saus dan minuman"
+                    class="promo-image"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Kolom Kanan: 6. Keranjang Belanja -->
+          <aside class="cart-column" id="keranjang" aria-label="Keranjang Belanja">
+            <div class="cart-panel">
+              <div class="cart-panel__header">
+                <div>
+                  <h2 class="cart-panel__title">Keranjang Belanja</h2>
+                  <p class="cart-panel__subtitle" id="cartItemSummary">Belum ada menu dipilih</p>
+                </div>
+                <button type="button" class="text-btn text-btn--danger" id="clearCartBtn" hidden>
+                  Kosongkan
+                </button>
+              </div>
+
+              <!-- Daftar Item Keranjang -->
+              <div class="cart-items-wrap" id="cartItemsContainer">
+                <!-- Diisi oleh js/app.js -->
+              </div>
+
+              <!-- Detail Pengiriman Singkat -->
+              <div class="cart-form" id="cartFormSection" hidden>
+                <div class="form-field">
+                  <label for="customerNameInput">Nama Pemesan</label>
+                  <input
+                    type="text"
+                    id="customerNameInput"
+                    placeholder="Masukkan nama Anda"
+                    maxlength="60"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="customerAddressInput">Alamat Pengiriman</label>
+                  <input
+                    type="text"
+                    id="customerAddressInput"
+                    placeholder="Masukkan alamat pengantaran"
+                    maxlength="140"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="customerNoteInput">Catatan Pesanan (Opsional)</label>
+                  <input
+                    type="text"
+                    id="customerNoteInput"
+                    placeholder="Contoh: Tambah saus sambal / potong 8"
+                    maxlength="120"
+                  />
+                </div>
+              </div>
+
+              <!-- Ringkasan Harga -->
+              <div class="cart-summary">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong id="cartSubtotal">Rp 0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Ongkos Kirim</span>
+                  <strong id="cartDeliveryFee">Rp 0</strong>
+                </div>
+                <div class="free-delivery-hint" id="freeDeliveryHint">
+                  Belanja Rp 150.000 untuk gratis ongkir
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row summary-row--total">
+                  <span>Total Bayar</span>
+                  <strong id="cartTotal">Rp 0</strong>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-whatsapp btn-block"
+                  id="checkoutBtn"
+                  disabled
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.07c-.24.68-1.41 1.31-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.45.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"
+                    />
+                  </svg>
+                  Lanjut Pemesanan via WhatsApp
+                </button>
+                <p class="cart-disclaimer">
+                  Menampilkan ringkasan pesanan siap kirim ke WhatsApp.
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         7. FOOTER
+         =================================================================== -->
+    <footer class="site-footer" id="footer">
+      <div class="container footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="brand brand--footer">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="11" fill="#E85D22" />
+                <path
+                  d="M18 6.5L29 27.5C22.2 29.8 13.8 29.8 7 27.5L18 6.5Z"
+                  fill="#FBF6EF"
+                />
+                <path
+                  d="M7.8 25.4C14.1 27.4 21.9 27.4 28.2 25.4L29 27.2C22.2 29.5 13.8 29.5 7 27.2L7.8 25.4Z"
+                  fill="#C94510"
+                />
+                <circle cx="18" cy="17.5" r="2.2" fill="#E85D22" />
+                <circle cx="14.5" cy="22.2" r="1.8" fill="#E85D22" />
+                <circle cx="21.5" cy="21.8" r="1.9" fill="#E85D22" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Pizza House</span>
+              <span class="brand-sub">Fresh Oven Kitchen</span>
+            </span>
+          </div>
+          <p class="footer-desc" id="footerDescription"></p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigasi Cepat</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Beranda</a></li>
+            <li><a href="#kategori">Kategori Menu</a></li>
+            <li><a href="#menu">Menu Populer</a></li>
+            <li><a href="#promo">Promo &amp; Paket</a></li>
+            <li><a href="#keranjang">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Kontak &amp; Lokasi</h3>
+          <ul class="footer-info-list" id="footerContactList"></ul>
+          <div class="footer-socials" id="footerSocials"></div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-heading-row">
+            <h3 class="footer-heading">Jam Operasional</h3>
+            <button type="button" class="text-btn text-btn--light" id="editHoursBtn">Ubah Jam</button>
+          </div>
+          <ul class="footer-hours-list" id="footerHoursList"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom__inner">
+          <p>
+            &copy; <span id="currentYear"></span> Pizza House.
+            <span class="footer-demo-note">Data contoh &amp; harga dapat diubah di <code>js/data.js</code>.</span>
+          </p>
+          <a href="#top" class="back-top-link">Kembali ke atas &uarr;</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Cart Bar untuk Mobile & Tablet -->
+    <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+      <a href="#keranjang" class="mobile-cart-bar__btn">
+        <div class="mobile-cart-bar__info">
+          <span class="mobile-cart-bar__count" id="mobileCartCount">0 item</span>
+          <strong class="mobile-cart-bar__total" id="mobileCartTotal">Rp 0</strong>
+        </div>
+        <span class="mobile-cart-bar__cta">Lihat Keranjang &rarr;</span>
+      </a>
+    </div>
+
+    <!-- Modal Ubah Alamat Pengiriman -->
+    <div class="modal-backdrop" id="addressModal" hidden role="dialog" aria-modal="true" aria-labelledby="addressModalTitle">
+      <div class="modal-card">
+        <div class="modal-card__header">
+          <div>
+            <h3 id="addressModalTitle">Alamat Pengiriman</h3>
+            <p>Pilih alamat tersimpan atau masukkan alamat pengantaran Anda.</p>
+          </div>
+          <button type="button" class="icon-close-btn" data-close-modal="addressModal" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-card__body">
+          <div class="address-presets" id="addressPresetsList"></div>
+          <div class="form-field">
+            <label for="modalAddressInput">Atau tulis alamat pengiriman:</label>
+            <input type="text" id="modalAddressInput" placeholder="Jl. Kemang Raya No. 48, Jakarta Selatan" maxlength="140" />
+          </div>
+        </div>
+        <div class="modal-card__footer">
+          <button type="button" class="btn btn-outline" data-close-modal="addressModal">Batal</button>
+          <button type="button" class="btn btn-primary" id="saveAddressBtn">Simpan Alamat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Edit Jam Operasional -->
+    <div class="modal-backdrop" id="hoursModal" hidden role="dialog" aria-modal="true" aria-labelledby="hoursModalTitle">
+      <div class="modal-card">
+        <div class="modal-card__header">
+          <div>
+            <h3 id="hoursModalTitle">Ubah Jam Operasional</h3>
+            <p>Sesuaikan jam operasional contoh sesuai kebutuhan.</p>
+          </div>
+          <button type="button" class="icon-close-btn" data-close-modal="hoursModal" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-card__body">
+          <div class="form-field">
+            <label for="weekdayHoursInput">Senin - Kamis</label>
+            <input type="text" id="weekdayHoursInput" placeholder="10.00 - 22.00 WIB" maxlength="50" />
+          </div>
+          <div class="form-field">
+            <label for="weekendHoursInput">Jumat - Minggu</label>
+            <input type="text" id="weekendHoursInput" placeholder="10.00 - 23.00 WIB" maxlength="50" />
+          </div>
+        </div>
+        <div class="modal-card__footer">
+          <button type="button" class="btn btn-outline" data-close-modal="hoursModal">Batal</button>
+          <button type="button" class="btn btn-primary" id="saveHoursBtn">Simpan Jam</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Ringkasan Pesanan WhatsApp -->
+    <div class="modal-backdrop" id="whatsappModal" hidden role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+      <div class="modal-card modal-card--wide">
+        <div class="modal-card__header">
+          <div>
+            <h3 id="waModalTitle">Ringkasan Pesanan WhatsApp</h3>
+            <p>Periksa rincian pesanan sebelum mengirim via WhatsApp.</p>
+          </div>
+          <button type="button" class="icon-close-btn" data-close-modal="whatsappModal" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="modal-card__body">
+          <pre class="wa-preview-box" id="waPreviewText"></pre>
+        </div>
+        <div class="modal-card__footer modal-card__footer--between">
+          <button type="button" class="btn btn-outline" id="copyWaTextBtn">Salin Ringkasan</button>
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+            id="confirmWaLink"
+          >
+            Buka &amp; Kirim ke WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifikasi Interaksi -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
